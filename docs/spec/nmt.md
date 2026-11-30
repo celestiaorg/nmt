@@ -255,5 +255,5 @@ Conversely, all nodes on the right side are expected to have a minimum namespace
 
 1. Al-Bassam, Mustafa. "Lazyledger: A distributed data availability ledger with client-side smart contracts." _arXiv preprint arXiv:1905.09274_
  (2019).
-2. The outdated specification of NMT <https://github.com/celestiaorg/celestia-specs/blob/master/src/specs/data_structures.md#namespace-merkle-tree>
+2. [Namespace Merkle Tree in the Celestia App Specifications](https://celestiaorg.github.io/celestia-app/data_structures.html#namespace-merkle-tree)
 3. NMT library  <https://github.com/celestiaorg/nmt>

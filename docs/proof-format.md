@@ -113,7 +113,7 @@ The library provides the following verification methods, all defined on `Proof` 
 | `VerifyNamespace`            | You have a namespace proof (from `ProveNamespace`) and the complete set of namespace-prefixed leaves for that namespace. Verifies inclusion and completeness, and handles absence and empty proofs.             |
 | `VerifyInclusion`            | You have an index-based proof (from `Prove` or `ProveRange`) and the raw leaf data **without** namespace prefixes, all sharing a single namespace. Does not verify completeness.                                |
 | `VerifyLeafHashes`           | Like `VerifyInclusion`, but takes leaf hashes instead of raw leaves, and optionally verifies completeness.                                                                                                      |
-| `VerifySubtreeRootInclusion` | Celestia-specific: you have subtree roots (per [ADR-013](https://github.com/celestiaorg/celestia-app/blob/main/docs/architecture/adr-013-non-interactive-default-rules-for-zero-padding.md)) instead of leaves. |
+| `VerifySubtreeRootInclusion` | Celestia-specific: you have subtree roots (per [ADR-013](https://raw.githubusercontent.com/celestiaorg/celestia-app/main/docs/architecture/adr-013-non-interactive-default-rules-for-zero-padding.md)) instead of leaves. |
 
 For instance, verifying the inclusion of a single raw leaf by index:
 
