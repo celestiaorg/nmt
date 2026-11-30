@@ -74,8 +74,11 @@ func proveAndVerifyNamespaces(t *testing.T, input []byte, nsSize int) {
 			t.Fatalf("error on ProveNamespace(%x): %v", ns, err)
 		}
 
-		if ok := proof.VerifyNamespace(hash, nid, data, treeRoot); !ok {
-			t.Fatalf("expected VerifyNamespace() == true")
+		// The reserved parity namespace is not queryable when the tree ignores it.
+		// The per-leaf inclusion checks below still cover its leaves.
+		if !proof.IsMaxNamespaceIDIgnored() || !isMaxNamespace(nid) {
+			require.True(t, proof.VerifyNamespace(hash, nid, data, treeRoot),
+				"namespace proof for %x does not verify", nid)
 		}
 
 		// some sanity checks:

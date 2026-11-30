@@ -33,7 +33,7 @@ is necessary.
 translates them to function calls.)
 The generation of the tests happens through simulation.
 In that sense, it is similar to the existing tests
-[fuzz_test.go](https://github.com/celestiaorg/nmt/blob/main/fuzz_test.go),
+[fuzz_test.go](../fuzz_test.go),
 except that it also adds corruption of the data.
 - Having specifications written in Quint makes it possible to change
 tests/specs quickly:
@@ -54,7 +54,7 @@ behaviour is (issue #148 )
 ## Installation
 
 - install `quint` tool by running `npm i @informalsystems/quint -g`
-(more details [here](https://github.com/informalsystems/quint/blob/main/quint/README.md))
+(see the [Quint installation guide](https://quint.sh/docs/getting-started#install-quint))
 - install the VSCode plugin from
 [here](https://marketplace.visualstudio.com/items?itemName=informal.quint-vscode).
 While this is not necessary, it is of great help when writing models.
