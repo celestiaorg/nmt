@@ -34,4 +34,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: celestiaorg/.github/.github/actions/markdown-lint@33bbeb98fdf8d910a236e365b5f013cdfb81c082 # v0.6.5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm install -g markdownlint-cli@0.35.0
+      - run: markdownlint --config .markdownlint.yaml '**/*.md'
