@@ -940,3 +940,18 @@ func minNs(ns []byte, ns2 []byte) []byte {
 	}
 	return ns2
 }
+
+func TestNewNmtHasherSumBeforeWritePanics(t *testing.T) {
+	t.Run("zero_namespace_len", func(t *testing.T) {
+		h := NewNmtHasher(sha256.New(), 0, false)
+		require.PanicsWithValue(t, "nmt node type wasn't set", func() {
+			_ = h.Sum(nil)
+		})
+	})
+	t.Run("nonzero_namespace_len", func(t *testing.T) {
+		h := NewNmtHasher(sha256.New(), 8, false)
+		require.PanicsWithValue(t, "nmt node type wasn't set", func() {
+			_ = h.Sum(nil)
+		})
+	})
+}
