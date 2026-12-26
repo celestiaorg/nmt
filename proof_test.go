@@ -470,6 +470,8 @@ func TestVerifyInclusion_EmptyProofs(t *testing.T) {
 	sampleNID := tree.leaves[3][:tree.NamespaceSize()]            // the NID of the leaf we chose
 	sampleNode := tree.leafHashes[7]                              // does not matter which node we choose, just a node that belongs to the tree
 
+	emptyRoot := NewNmtHasher(sha256.New(), namespace.IDSize(nIDSize), true).EmptyRoot()
+
 	// create an empty proof
 	emptyProof := Proof{}
 	// verify that the proof is a valid empty proof
@@ -491,7 +493,12 @@ func TestVerifyInclusion_EmptyProofs(t *testing.T) {
 		args   args
 		result bool
 	}{
-		{"valid empty proof and leaves == empty", emptyProof, args{hasher, sampleNID, [][]byte{}, root}, true},
+		// An empty proof shows that no leaves are included, which holds only for an empty tree.
+		{"valid empty proof and leaves == empty, empty root", emptyProof, args{hasher, sampleNID, [][]byte{}, emptyRoot}, true},
+		{"valid empty proof and leaves == nil, empty root", emptyProof, args{hasher, sampleNID, nil, emptyRoot}, true},
+		{"valid empty proof and leaves == empty, non-empty root", emptyProof, args{hasher, sampleNID, [][]byte{}, root}, false},
+		{"valid empty proof and leaves == nil, arbitrary root", emptyProof, args{hasher, sampleNID, nil, []byte("arbitrary_spoofed_root_hash_32b_")}, false},
+		{"valid empty proof and leaves == nil, nil root", emptyProof, args{hasher, sampleNID, nil, nil}, false},
 		{"valid empty proof and leaves == non-empty", emptyProof, args{hasher, sampleNID, [][]byte{sampleLeafWithoutNID}, root}, false},
 		{"invalid empty proof and leaves == empty", nonEmptyProof, args{hasher, sampleNID, [][]byte{}, root}, false},
 		{"invalid empty proof and leaves != empty", nonEmptyProof, args{hasher, sampleNID, [][]byte{sampleLeafWithoutNID}, root}, false},
@@ -624,11 +631,17 @@ func TestVerifyInclusion_MismatchingRange(t *testing.T) {
 			false,
 		},
 		{
-			// in this testcase the nameID does not really matter since the
-			// leaves are empty
-			"empty proof: size of proof's range = size of leavesWithoutNamespace",
+			// an empty proof does not show that a non-empty tree has no
+			// leaves, so it must not verify against the root of such a tree
+			"empty proof: size of proof's range = size of leavesWithoutNamespace, non-empty root",
 			Proof{start: 1, end: 1},
 			args{1, nid6, [][]byte{}, root},
+			false,
+		},
+		{
+			"empty proof: size of proof's range = size of leavesWithoutNamespace, empty root",
+			Proof{start: 1, end: 1},
+			args{1, nid6, [][]byte{}, NewNmtHasher(sha256.New(), 1, true).EmptyRoot()},
 			true,
 		},
 		{
