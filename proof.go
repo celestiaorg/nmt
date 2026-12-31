@@ -148,8 +148,10 @@ func (proof Proof) isValidEmptyRangeProof(nth *NmtHasher, nID namespace.ID, root
 		return false
 	}
 
+	// Without a namespace to check, an empty proof only shows that the tree
+	// holds no leaves at all, so the root must be the root of an empty tree.
 	if !checkNS {
-		return true
+		return bytes.Equal(root, nth.EmptyRoot())
 	}
 
 	// validate the root format before slicing its namespace bounds below.
